@@ -254,7 +254,7 @@ public static class NotebookDocumentHelper
 
         var current = run.TextDecorations;
         var updated = CloneDecorationsWithToggle(current, TextDecorationLocation.Strikethrough, isDone);
-        run.TextDecorations = (updated is null || updated.Count == 0) ? null : updated;
+        run.TextDecorations = updated.Count == 0 ? null : updated;
 
         if (isDone)
         {
@@ -286,7 +286,7 @@ public static class NotebookDocumentHelper
         }
     }
 
-    public static TextDecorationCollection? CloneDecorationsWithToggle(
+    public static TextDecorationCollection CloneDecorationsWithToggle(
         TextDecorationCollection? source,
         TextDecorationLocation location,
         bool enable)
@@ -348,7 +348,7 @@ public static class NotebookDocumentHelper
         foreach (var run in runs)
         {
             var newDec = CloneDecorationsWithToggle(run.TextDecorations, location, enableTarget);
-            run.TextDecorations = (newDec is null || newDec.Count == 0) ? null : newDec;
+            run.TextDecorations = newDec.Count == 0 ? null : newDec;
         }
     }
 
@@ -740,9 +740,9 @@ public static class NotebookDocumentHelper
     {
         var sb = new StringBuilder();
         sb.AppendLine("<!DOCTYPE html>");
-        sb.AppendLine("<html lang="pl">");
+        sb.AppendLine("<html lang=\"pl\">");
         sb.AppendLine("<head>");
-        sb.AppendLine("<meta charset="utf-8">");
+        sb.AppendLine("<meta charset=\"utf-8\">");
         sb.AppendLine($"<title>{WebUtility.HtmlEncode(title)}</title>");
         sb.AppendLine("<style>");
         sb.AppendLine("body { font-family: 'Segoe UI', Arial, sans-serif; max-width: 820px; margin: 36px auto; padding: 0 20px; color: #0f172a; line-height: 1.55; }");
@@ -755,7 +755,7 @@ public static class NotebookDocumentHelper
         sb.AppendLine("</style>");
         sb.AppendLine("</head>");
         sb.AppendLine("<body>");
-        sb.AppendLine($"<h1 class="doc-title">{WebUtility.HtmlEncode(title)}</h1>");
+        sb.AppendLine($"<h1 class=\"doc-title\">{WebUtility.HtmlEncode(title)}</h1>");
 
         RenderBlocksToHtml(doc.Blocks, sb);
 
@@ -779,13 +779,13 @@ public static class NotebookDocumentHelper
                         TextAlignment.Justify => "justify",
                         _ => "left"
                     };
-                    var pStyle = align != "left" ? $" style="text-align:{align};"" : string.Empty;
+                    var pStyle = align != "left" ? $" style=\"text-align:{align};\"" : string.Empty;
 
                     if (cb is not null)
                     {
                         var isDone = cb.IsChecked == true;
                         var cls = isDone ? "task done" : "task";
-                        sb.Append($"<p class="{cls}"{pStyle}><span class="task-box">{(isDone ? "&#9745;" : "&#9744;")}</span><span>");
+                        sb.Append($"<p class=\"{cls}\"{pStyle}><span class=\"task-box\">{(isDone ? "&#9745;" : "&#9744;")}</span><span>");
                         RenderParagraphInlinesToHtml(p, sb);
                         sb.AppendLine("</span></p>");
                     }
@@ -875,7 +875,7 @@ public static class NotebookDocumentHelper
         if (styles.Count == 0)
             sb.Append(text);
         else
-            sb.Append($"<span style="{string.Join(";", styles)}">{text}</span>");
+            sb.Append($"<span style=\"{string.Join(";", styles)}\">{text}</span>");
     }
 
     public static FlowDocument ImportFromPlainText(string content)

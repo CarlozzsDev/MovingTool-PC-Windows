@@ -37,7 +37,7 @@ public sealed class NotebookModule : IConfigModule
         var count = index.Notes.Count;
         var tasks = index.Notes.Sum(n => n.TotalTasks);
         var done = index.Notes.Sum(n => n.DoneTasks);
-        var detail = tasks > 0 ? $"Zadania: {done}/{tasks}" : "notes\notes_index.json";
+        var detail = tasks > 0 ? $"Zadania: {done}/{tasks}" : @"notes\notes_index.json";
         return new ModuleStatus(ModuleHealth.Ok, $"Notatek: {count}", detail);
     }
 

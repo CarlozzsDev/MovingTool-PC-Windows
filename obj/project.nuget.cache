@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "SCUiyForoPw=",
+  "dgSpecHash": "Tp/c3jDglpg=",
   "success": true,
-  "projectFilePath": "F:\\app\\ConfigStudio\\ConfigStudio.csproj",
+  "projectFilePath": "f:\\app\\ConfigStudio\\ConfigStudio_bpharki5_wpftmp.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\dawid\\.nuget\\packages\\communitytoolkit.mvvm\\8.4.2\\communitytoolkit.mvvm.8.4.2.nupkg.sha512",
     "C:\\Users\\dawid\\.nuget\\packages\\microsoft.extensions.dependencyinjection\\11.0.1\\microsoft.extensions.dependencyinjection.11.0.1.nupkg.sha512",
