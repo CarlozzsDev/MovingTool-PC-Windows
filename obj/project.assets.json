@@ -275,9 +275,9 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "f:\\app\\ConfigStudio\\ConfigStudio_bpharki5_wpftmp.csproj",
+      "projectUniqueName": "F:\\app\\ConfigStudio\\ConfigStudio.csproj",
       "projectName": "ConfigStudio",
-      "projectPath": "f:\\app\\ConfigStudio\\ConfigStudio_bpharki5_wpftmp.csproj",
+      "projectPath": "F:\\app\\ConfigStudio\\ConfigStudio.csproj",
       "packagesPath": "C:\\Users\\dawid\\.nuget\\packages\\",
       "outputPath": "F:\\app\\ConfigStudio\\obj\\",
       "projectStyle": "PackageReference",
