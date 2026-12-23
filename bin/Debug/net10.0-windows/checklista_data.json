@@ -1,0 +1,321 @@
+{
+  "priorities": [
+    {
+      "id": "p1",
+      "name": "Prio 1",
+      "color": "#EF4444"
+    },
+    {
+      "id": "p2",
+      "name": "Prio 2",
+      "color": "#F59E0B"
+    },
+    {
+      "id": "p3",
+      "name": "Prio 3",
+      "color": "#3B82F6"
+    }
+  ],
+  "programs": [
+    {
+      "id": 1,
+      "name": "CrystalDisk Info",
+      "category": "Tool",
+      "priority": "p1",
+      "installed": false,
+      "url": "https://crystalmark.info/en/software/crystaldiskinfo/",
+      "note": "",
+      "highlight": false
+    },
+    {
+      "id": 2,
+      "name": "HWInfo 64",
+      "category": "Tool",
+      "priority": "p1",
+      "installed": false,
+      "url": "https://www.hwinfo.com/download/",
+      "note": "",
+      "highlight": false
+    },
+    {
+      "id": 3,
+      "name": "Ccleaner",
+      "category": "Tool",
+      "priority": "p1",
+      "installed": false,
+      "url": "https://www.ccleaner.com/ccleaner/download",
+      "note": "",
+      "highlight": false
+    },
+    {
+      "id": 4,
+      "name": "MS Office",
+      "category": "Tool",
+      "priority": "p1",
+      "installed": false,
+      "url": "https://www.office.com/",
+      "note": "",
+      "highlight": false
+    },
+    {
+      "id": 5,
+      "name": "7Zip",
+      "category": "Tool",
+      "priority": "p1",
+      "installed": false,
+      "url": "https://www.7-zip.org/download.html",
+      "note": "",
+      "highlight": false
+    },
+    {
+      "id": 6,
+      "name": "Google Drive",
+      "category": "Tool",
+      "priority": "p1",
+      "installed": false,
+      "url": "https://www.google.com/drive/download/",
+      "note": "",
+      "highlight": false
+    },
+    {
+      "id": 7,
+      "name": "Gimp",
+      "category": "Tool",
+      "priority": "p1",
+      "installed": false,
+      "url": "https://www.gimp.org/downloads/",
+      "note": "",
+      "highlight": false
+    },
+    {
+      "id": 8,
+      "name": "Audacity",
+      "category": "Tool",
+      "priority": "p1",
+      "installed": false,
+      "url": "https://www.audacityteam.org/download/",
+      "note": "",
+      "highlight": false
+    },
+    {
+      "id": 9,
+      "name": "VS Code",
+      "category": "Tool",
+      "priority": "p1",
+      "installed": false,
+      "url": "https://code.visualstudio.com/Download",
+      "note": "",
+      "highlight": false
+    },
+    {
+      "id": 10,
+      "name": "MS Powertools",
+      "category": "Tool",
+      "priority": "p1",
+      "installed": false,
+      "url": "https://learn.microsoft.com/en-us/windows/powertoys/",
+      "note": "",
+      "highlight": false
+    },
+    {
+      "id": 11,
+      "name": "WizTree",
+      "category": "Tool",
+      "priority": "p1",
+      "installed": false,
+      "url": "https://diskanalyzer.com/download",
+      "note": "",
+      "highlight": false
+    },
+    {
+      "id": 12,
+      "name": "MSI Afterburner",
+      "category": "Tool",
+      "priority": "p1",
+      "installed": false,
+      "url": "https://www.msi.com/Landing/afterburner/graphics-cards",
+      "note": "",
+      "highlight": false
+    },
+    {
+      "id": 13,
+      "name": "MiniTool Partition Wizard",
+      "category": "Tool",
+      "priority": "p1",
+      "installed": false,
+      "url": "https://www.partitionwizard.com/free-partition-manager.html",
+      "note": "",
+      "highlight": false
+    },
+    {
+      "id": 14,
+      "name": "Wallpaper Engine",
+      "category": "Cosmetic",
+      "priority": "p1",
+      "installed": false,
+      "url": "https://store.steampowered.com/app/431960/Wallpaper_Engine/",
+      "note": "",
+      "highlight": false
+    },
+    {
+      "id": 15,
+      "name": "WindHawk",
+      "category": "Cosmetic",
+      "priority": "p1",
+      "installed": false,
+      "url": "https://windhawk.net/",
+      "note": "",
+      "highlight": false
+    },
+    {
+      "id": 16,
+      "name": "Firefox",
+      "category": "General",
+      "priority": "p1",
+      "installed": false,
+      "url": "https://www.mozilla.org/pl/firefox/new/",
+      "note": "",
+      "highlight": false
+    },
+    {
+      "id": 17,
+      "name": "Discord",
+      "category": "General",
+      "priority": "p1",
+      "installed": false,
+      "url": "https://discord.com/download",
+      "note": "",
+      "highlight": false
+    },
+    {
+      "id": 18,
+      "name": "Spotify",
+      "category": "General",
+      "priority": "p1",
+      "installed": false,
+      "url": "https://www.spotify.com/pl/download/",
+      "note": "",
+      "highlight": false
+    },
+    {
+      "id": 19,
+      "name": "Voicemod",
+      "category": "General",
+      "priority": "p1",
+      "installed": false,
+      "url": "https://www.voicemod.net/downloadVoicemod.php",
+      "note": "",
+      "highlight": false
+    },
+    {
+      "id": 20,
+      "name": "Steam",
+      "category": "Games",
+      "priority": "p1",
+      "installed": false,
+      "url": "https://store.steampowered.com/about/",
+      "note": "",
+      "highlight": false
+    },
+    {
+      "id": 21,
+      "name": "Epic Games",
+      "category": "Games",
+      "priority": "p1",
+      "installed": false,
+      "url": "https://store.epicgames.com/pl/download",
+      "note": "",
+      "highlight": false
+    },
+    {
+      "id": 22,
+      "name": "GOG",
+      "category": "Games",
+      "priority": "p1",
+      "installed": false,
+      "url": "https://www.gog.com/galaxy",
+      "note": "",
+      "highlight": false
+    },
+    {
+      "id": 23,
+      "name": "Minecraft",
+      "category": "Games",
+      "priority": "p1",
+      "installed": false,
+      "url": "https://www.minecraft.net/pl-pl/download",
+      "note": "",
+      "highlight": false
+    },
+    {
+      "id": 24,
+      "name": "Roblox",
+      "category": "Games",
+      "priority": "p1",
+      "installed": false,
+      "url": "https://www.roblox.com/download",
+      "note": "",
+      "highlight": false
+    },
+    {
+      "id": 25,
+      "name": "Modrinth",
+      "category": "Games",
+      "priority": "p1",
+      "installed": false,
+      "url": "https://modrinth.com/app",
+      "note": "",
+      "highlight": false
+    },
+    {
+      "id": 26,
+      "name": "Riot Games",
+      "category": "Games",
+      "priority": "p1",
+      "installed": false,
+      "url": "https://www.riotgames.com/",
+      "note": "",
+      "highlight": false
+    },
+    {
+      "id": 27,
+      "name": "Battle Net",
+      "category": "Games",
+      "priority": "p1",
+      "installed": false,
+      "url": "https://download.battle.net/",
+      "note": "",
+      "highlight": false
+    },
+    {
+      "id": 28,
+      "name": "PLAYNITE (!!!)",
+      "category": "Games",
+      "priority": "p1",
+      "installed": false,
+      "url": "https://playnite.link/",
+      "note": "",
+      "highlight": false
+    },
+    {
+      "id": 29,
+      "name": "Asiahorse Software",
+      "category": "Other",
+      "priority": "p1",
+      "installed": false,
+      "url": "https://www.asiahorse.com.cn/",
+      "note": "",
+      "highlight": false
+    },
+    {
+      "id": 30,
+      "name": "AMD Software: Adrenaline Edition",
+      "category": "Other",
+      "priority": "p1",
+      "installed": false,
+      "url": "https://www.amd.com/en/support",
+      "note": "",
+      "highlight": false
+    }
+  ]
+}

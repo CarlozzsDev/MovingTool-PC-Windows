@@ -1,0 +1,520 @@
+<UserControl x:Class="ConfigStudio.Views.WindhawkView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml">
+    <UserControl.Resources>
+        <BooleanToVisibilityConverter x:Key="BoolToVis" />
+    </UserControl.Resources>
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="0,0,6,0">
+        <StackPanel>
+            <!-- 1. Środowisko i uprawnienia -->
+            <Border Background="#202020"
+                    BorderBrush="#383838"
+                    BorderThickness="1"
+                    CornerRadius="8"
+                    Padding="12"
+                    Margin="0,0,0,12">
+                <StackPanel>
+                    <DockPanel LastChildFill="True" Margin="0,0,0,6">
+                        <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Margin="8,0,0,0">
+                            <ui:Button Content="Odśwież"
+                                       Command="{Binding RefreshCommand}"
+                                       Margin="0,0,6,0" />
+                            <ui:Button Content="Folder Windhawka..."
+                                       Command="{Binding BrowseInstallFolderCommand}"
+                                       Margin="0,0,6,0" />
+                            <ui:Button Content="Restartuj Windhawk"
+                                       Command="{Binding RestartWindhawkCommand}"
+                                       Margin="0,0,6,0" />
+                            <ui:Button Content="Uruchom jako Admin"
+                                       Command="{Binding RestartAsAdminCommand}"
+                                       Visibility="{Binding ShowRestartAsAdminButton, Converter={StaticResource BoolToVis}}" />
+                        </StackPanel>
+
+                        <StackPanel>
+                            <TextBlock Text="{Binding AdminStatusText}"
+                                       FontSize="12"
+                                       FontWeight="SemiBold"
+                                       Foreground="{Binding AdminStatusColorHex}" />
+                            <TextBlock Text="{Binding WindhawkProcessStatus}"
+                                       FontSize="11"
+                                       Foreground="#60CDFF"
+                                       Margin="0,2,0,0" />
+                        </StackPanel>
+                    </DockPanel>
+
+                    <TextBlock FontSize="11" Foreground="#CCCCCC" TextWrapping="Wrap">
+                        <Run Text="Instalacja: " Foreground="#999999" />
+                        <Run Text="{Binding InstallDirectory, Mode=OneWay}" />
+                        <Run Text=" (" Foreground="#999999" />
+                        <Run Text="{Binding DetectionSource, Mode=OneWay}" Foreground="#999999" />
+                        <Run Text=")" Foreground="#999999" />
+                    </TextBlock>
+                    <TextBlock FontSize="11" Foreground="#CCCCCC" TextWrapping="Wrap" Margin="0,2,0,0">
+                        <Run Text="Dane: " Foreground="#999999" />
+                        <Run Text="{Binding AppDataDirectory, Mode=OneWay}" />
+                        <Run Text="   |   Rejestr: " Foreground="#999999" />
+                        <Run Text="{Binding RegistryKeyPath, Mode=OneWay}" />
+                    </TextBlock>
+
+                    <TextBlock Text="{Binding WarningMessage}"
+                               FontSize="11"
+                               Foreground="#FFB86C"
+                               TextWrapping="Wrap"
+                               Margin="0,6,0,0"
+                               Visibility="{Binding HasWarning, Converter={StaticResource BoolToVis}}" />
+                </StackPanel>
+            </Border>
+
+            <!-- 2. Zakładki -->
+            <TabControl Margin="0,0,0,10">
+                <!-- Zakładka 1: Mody i ustawienia -->
+                <TabItem Header="Mody i ustawienia">
+                    <Border Background="#1F1F1F"
+                            BorderBrush="#383838"
+                            BorderThickness="1"
+                            CornerRadius="0,6,6,6"
+                            Padding="12">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="320" />
+                                <ColumnDefinition Width="12" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+
+                            <!-- Lista modów -->
+                            <StackPanel Grid.Column="0">
+                                <TextBox Text="{Binding SearchQuery, UpdateSourceTrigger=PropertyChanged}"
+                                         Margin="0,0,0,6"
+                                         ToolTip="Szukaj moda po nazwie, procesie Include lub kluczu ustawień..." />
+                                <DockPanel Margin="0,0,0,6">
+                                    <CheckBox DockPanel.Dock="Right"
+                                              Content="Tylko aktywne"
+                                              IsChecked="{Binding OnlyEnabledMods, Mode=TwoWay}"
+                                              Foreground="#E0E0E0" />
+                                    <TextBlock Text="{Binding ModsCountText}"
+                                               FontSize="11"
+                                               Foreground="#888888"
+                                               VerticalAlignment="Center" />
+                                </DockPanel>
+
+                                <ListBox ItemsSource="{Binding FilteredMods}"
+                                         SelectedItem="{Binding SelectedMod, Mode=TwoWay}"
+                                         Height="380"
+                                         Background="#272727"
+                                         BorderBrush="#3C3C3C"
+                                         BorderThickness="1"
+                                         ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                                    <ListBox.ItemTemplate>
+                                        <DataTemplate>
+                                            <DockPanel Margin="2,4">
+                                                <ui:Button DockPanel.Dock="Right"
+                                                           Content="{Binding ToggleButtonLabel}"
+                                                           Command="{Binding DataContext.ToggleModEnabledCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                                           CommandParameter="{Binding}"
+                                                           Padding="8,3"
+                                                           FontSize="11"
+                                                           MinWidth="60"
+                                                           Margin="6,0,0,0"
+                                                           VerticalAlignment="Center" />
+                                                <StackPanel>
+                                                    <TextBlock Text="{Binding Id}"
+                                                               FontWeight="SemiBold"
+                                                               FontSize="12"
+                                                               Foreground="White"
+                                                               TextWrapping="Wrap" />
+                                                    <TextBlock Text="{Binding StatusLabel}"
+                                                               FontSize="10"
+                                                               Foreground="{Binding StatusColorHex}" />
+                                                    <TextBlock Text="{Binding SubtitleLabel}"
+                                                               FontSize="10"
+                                                               Foreground="#999999" />
+                                                </StackPanel>
+                                            </DockPanel>
+                                        </DataTemplate>
+                                    </ListBox.ItemTemplate>
+                                </ListBox>
+                            </StackPanel>
+
+                            <!-- Ustawienia wybranego moda -->
+                            <StackPanel Grid.Column="2">
+                                <DockPanel Margin="0,0,0,4">
+                                    <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                                        <ui:Button Content="Folder źródeł"
+                                                   Command="{Binding OpenModsSourceFolderCommand}"
+                                                   Padding="8,3"
+                                                   FontSize="11"
+                                                   Margin="0,0,6,0" />
+                                        <ui:Button Content="Pokaż .wh.cpp"
+                                                   Command="{Binding OpenSelectedModSourceCommand}"
+                                                   IsEnabled="{Binding HasSelectedMod}"
+                                                   Padding="8,3"
+                                                   FontSize="11" />
+                                    </StackPanel>
+                                    <TextBlock Text="{Binding SelectedModHeader}"
+                                               FontSize="13"
+                                               FontWeight="SemiBold"
+                                               Foreground="White"
+                                               TextTrimming="CharacterEllipsis"
+                                               VerticalAlignment="Center" />
+                                </DockPanel>
+
+                                <TextBlock Text="{Binding SelectedModMetaSummary}"
+                                           FontSize="10"
+                                           Foreground="#999999"
+                                           TextWrapping="Wrap"
+                                           Margin="0,0,0,6" />
+
+                                <TextBox Text="{Binding SettingsSearchQuery, UpdateSourceTrigger=PropertyChanged}"
+                                         IsEnabled="{Binding HasSelectedMod}"
+                                         Margin="0,0,0,6"
+                                         ToolTip="Filtruj klucze Settings po nazwie lub wartości..." />
+
+                                <Border Background="#272727"
+                                        BorderBrush="#3C3C3C"
+                                        BorderThickness="1"
+                                        CornerRadius="6"
+                                        Padding="8"
+                                        Height="318">
+                                    <ScrollViewer VerticalScrollBarVisibility="Auto">
+                                        <ItemsControl ItemsSource="{Binding FilteredSettings}">
+                                            <ItemsControl.ItemTemplate>
+                                                <DataTemplate>
+                                                    <Border Background="#202020"
+                                                            BorderBrush="#333333"
+                                                            BorderThickness="1"
+                                                            CornerRadius="4"
+                                                            Padding="8,5"
+                                                            Margin="0,0,0,4">
+                                                        <Grid>
+                                                            <Grid.ColumnDefinitions>
+                                                                <ColumnDefinition Width="*" />
+                                                                <ColumnDefinition Width="8" />
+                                                                <ColumnDefinition Width="170" />
+                                                            </Grid.ColumnDefinitions>
+                                                            <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                                                                <TextBlock Text="{Binding Name}"
+                                                                           FontFamily="Consolas"
+                                                                           FontSize="11"
+                                                                           Foreground="#EAEAEA"
+                                                                           TextWrapping="Wrap" />
+                                                                <TextBlock Text="{Binding KindBadge}"
+                                                                           FontSize="10"
+                                                                           Foreground="{Binding StatusColorHex}" />
+                                                            </StackPanel>
+                                                            <TextBox Grid.Column="2"
+                                                                     Text="{Binding EditableValue, UpdateSourceTrigger=PropertyChanged}"
+                                                                     AcceptsReturn="{Binding IsMultiString}"
+                                                                     FontFamily="Consolas"
+                                                                     FontSize="11"
+                                                                     VerticalContentAlignment="Center"
+                                                                     ToolTip="{Binding ValueHint}" />
+                                                        </Grid>
+                                                    </Border>
+                                                </DataTemplate>
+                                            </ItemsControl.ItemTemplate>
+                                        </ItemsControl>
+                                    </ScrollViewer>
+                                </Border>
+
+                                <DockPanel Margin="0,8,0,0">
+                                    <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                                        <ui:Button Content="Cofnij zmiany"
+                                                   Command="{Binding RevertSelectedModSettingsCommand}"
+                                                   IsEnabled="{Binding HasUnsavedModSettings}"
+                                                   Margin="0,0,6,0" />
+                                        <ui:Button Content="Zapisz Settings moda"
+                                                   Command="{Binding SaveSelectedModSettingsCommand}"
+                                                   IsEnabled="{Binding HasUnsavedModSettings}" />
+                                    </StackPanel>
+                                    <TextBlock Text="Zmiana zapisuje też aktualny SettingsChangeTime."
+                                               FontSize="10"
+                                               Foreground="#888888"
+                                               VerticalAlignment="Center" />
+                                </DockPanel>
+                            </StackPanel>
+                        </Grid>
+                    </Border>
+                </TabItem>
+
+                <!-- Zakładka 2: Globalne i silnik -->
+                <TabItem Header="Globalne i silnik">
+                    <Border Background="#1F1F1F"
+                            BorderBrush="#383838"
+                            BorderThickness="1"
+                            CornerRadius="0,6,6,6"
+                            Padding="12">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="12" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+
+                            <!-- Global Settings -->
+                            <StackPanel Grid.Column="0">
+                                <TextBlock Text="SOFTWARE\Windhawk\Settings"
+                                           FontSize="12"
+                                           FontWeight="SemiBold"
+                                           Foreground="White"
+                                           Margin="0,0,0,6" />
+                                <Border Background="#272727"
+                                        BorderBrush="#3C3C3C"
+                                        BorderThickness="1"
+                                        CornerRadius="6"
+                                        Padding="8"
+                                        Height="340">
+                                    <ScrollViewer VerticalScrollBarVisibility="Auto">
+                                        <ItemsControl ItemsSource="{Binding GlobalSettings}">
+                                            <ItemsControl.ItemTemplate>
+                                                <DataTemplate>
+                                                    <Border Background="#202020"
+                                                            BorderBrush="#333333"
+                                                            BorderThickness="1"
+                                                            CornerRadius="4"
+                                                            Padding="8,5"
+                                                            Margin="0,0,0,4">
+                                                        <Grid>
+                                                            <Grid.ColumnDefinitions>
+                                                                <ColumnDefinition Width="*" />
+                                                                <ColumnDefinition Width="8" />
+                                                                <ColumnDefinition Width="120" />
+                                                            </Grid.ColumnDefinitions>
+                                                            <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                                                                <TextBlock Text="{Binding Name}"
+                                                                           FontFamily="Consolas"
+                                                                           FontSize="11"
+                                                                           Foreground="#EAEAEA"
+                                                                           TextWrapping="Wrap" />
+                                                                <TextBlock Text="{Binding KindBadge}"
+                                                                           FontSize="10"
+                                                                           Foreground="{Binding StatusColorHex}" />
+                                                            </StackPanel>
+                                                            <TextBox Grid.Column="2"
+                                                                     Text="{Binding EditableValue, UpdateSourceTrigger=PropertyChanged}"
+                                                                     FontFamily="Consolas"
+                                                                     FontSize="11"
+                                                                     ToolTip="{Binding ValueHint}" />
+                                                        </Grid>
+                                                    </Border>
+                                                </DataTemplate>
+                                            </ItemsControl.ItemTemplate>
+                                        </ItemsControl>
+                                    </ScrollViewer>
+                                </Border>
+                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,8,0,0">
+                                    <ui:Button Content="Cofnij"
+                                               Command="{Binding RevertGlobalSettingsCommand}"
+                                               IsEnabled="{Binding HasUnsavedGlobalSettings}"
+                                               Margin="0,0,6,0" />
+                                    <ui:Button Content="Zapisz globalne"
+                                               Command="{Binding SaveGlobalSettingsCommand}"
+                                               IsEnabled="{Binding HasUnsavedGlobalSettings}" />
+                                </StackPanel>
+                            </StackPanel>
+
+                            <!-- Engine Settings -->
+                            <StackPanel Grid.Column="2">
+                                <TextBlock Text="SOFTWARE\Windhawk\Engine\Settings"
+                                           FontSize="12"
+                                           FontWeight="SemiBold"
+                                           Foreground="White"
+                                           Margin="0,0,0,6" />
+                                <Border Background="#272727"
+                                        BorderBrush="#3C3C3C"
+                                        BorderThickness="1"
+                                        CornerRadius="6"
+                                        Padding="8"
+                                        Height="340">
+                                    <ScrollViewer VerticalScrollBarVisibility="Auto">
+                                        <ItemsControl ItemsSource="{Binding EngineSettings}">
+                                            <ItemsControl.ItemTemplate>
+                                                <DataTemplate>
+                                                    <Border Background="#202020"
+                                                            BorderBrush="#333333"
+                                                            BorderThickness="1"
+                                                            CornerRadius="4"
+                                                            Padding="8,5"
+                                                            Margin="0,0,0,4">
+                                                        <Grid>
+                                                            <Grid.ColumnDefinitions>
+                                                                <ColumnDefinition Width="*" />
+                                                                <ColumnDefinition Width="8" />
+                                                                <ColumnDefinition Width="120" />
+                                                            </Grid.ColumnDefinitions>
+                                                            <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                                                                <TextBlock Text="{Binding Name}"
+                                                                           FontFamily="Consolas"
+                                                                           FontSize="11"
+                                                                           Foreground="#EAEAEA"
+                                                                           TextWrapping="Wrap" />
+                                                                <TextBlock Text="{Binding KindBadge}"
+                                                                           FontSize="10"
+                                                                           Foreground="{Binding StatusColorHex}" />
+                                                            </StackPanel>
+                                                            <TextBox Grid.Column="2"
+                                                                     Text="{Binding EditableValue, UpdateSourceTrigger=PropertyChanged}"
+                                                                     FontFamily="Consolas"
+                                                                     FontSize="11"
+                                                                     ToolTip="{Binding ValueHint}" />
+                                                        </Grid>
+                                                    </Border>
+                                                </DataTemplate>
+                                            </ItemsControl.ItemTemplate>
+                                        </ItemsControl>
+                                    </ScrollViewer>
+                                </Border>
+                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,8,0,0">
+                                    <ui:Button Content="Cofnij"
+                                               Command="{Binding RevertEngineSettingsCommand}"
+                                               IsEnabled="{Binding HasUnsavedEngineSettings}"
+                                               Margin="0,0,6,0" />
+                                    <ui:Button Content="Zapisz silnik"
+                                               Command="{Binding SaveEngineSettingsCommand}"
+                                               IsEnabled="{Binding HasUnsavedEngineSettings}" />
+                                </StackPanel>
+                            </StackPanel>
+                        </Grid>
+                    </Border>
+                </TabItem>
+
+                <!-- Zakładka 3: Eksport / Import / Backup -->
+                <TabItem Header="Eksport / Import / Backup">
+                    <Border Background="#1F1F1F"
+                            BorderBrush="#383838"
+                            BorderThickness="1"
+                            CornerRadius="0,6,6,6"
+                            Padding="12">
+                        <StackPanel>
+                            <!-- Eksport paczki -->
+                            <Border Background="#272727"
+                                    BorderBrush="#3C3C3C"
+                                    BorderThickness="1"
+                                    CornerRadius="6"
+                                    Padding="12"
+                                    Margin="0,0,0,10">
+                                <StackPanel>
+                                    <TextBlock Text="Eksport paczki (bez SymbolCache, z dokładnymi typami rejestru)"
+                                               FontSize="13"
+                                               FontWeight="SemiBold"
+                                               Foreground="White"
+                                               Margin="0,0,0,6" />
+                                    <DockPanel Margin="0,0,0,6">
+                                        <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Margin="8,0,0,0">
+                                            <ui:Button Content="Wybierz folder..."
+                                                       Command="{Binding BrowseExportFolderCommand}"
+                                                       Margin="0,0,6,0" />
+                                            <ui:Button Content="Otwórz"
+                                                       Command="{Binding OpenExportFolderCommand}" />
+                                        </StackPanel>
+                                        <TextBlock Text="{Binding ExportDirectory}"
+                                                   FontSize="11"
+                                                   Foreground="#D0D0D0"
+                                                   VerticalAlignment="Center"
+                                                   TextTrimming="CharacterEllipsis" />
+                                    </DockPanel>
+                                    <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+                                        <CheckBox Content="Dołącz userprofile.json"
+                                                  IsChecked="{Binding ExportIncludeUserProfile, Mode=TwoWay}"
+                                                  Foreground="#E0E0E0"
+                                                  Margin="0,0,16,0" />
+                                        <CheckBox Content="Dołącz źródła ModsSource\*.wh.cpp"
+                                                  IsChecked="{Binding ExportIncludeModSources, Mode=TwoWay}"
+                                                  Foreground="#E0E0E0" />
+                                    </StackPanel>
+                                    <StackPanel Orientation="Horizontal">
+                                        <ui:Button Content="Eksportuj paczkę"
+                                                   Command="{Binding ExportBundleCommand}"
+                                                   Margin="0,0,8,0" />
+                                        <ui:Button Content="Szybki snapshot rejestru"
+                                                   Command="{Binding CreateQuickSnapshotCommand}"
+                                                   Margin="0,0,8,0" />
+                                        <ui:Button Content="Otwórz folder backupów"
+                                                   Command="{Binding OpenBackupFolderCommand}" />
+                                    </StackPanel>
+                                </StackPanel>
+                            </Border>
+
+                            <!-- Import paczki -->
+                            <Border Background="#272727"
+                                    BorderBrush="#3C3C3C"
+                                    BorderThickness="1"
+                                    CornerRadius="6"
+                                    Padding="12">
+                                <StackPanel>
+                                    <TextBlock Text="Import paczki (wymaga Administratora; tworzy automatyczny snapshot przed zapisem)"
+                                               FontSize="13"
+                                               FontWeight="SemiBold"
+                                               Foreground="White"
+                                               Margin="0,0,0,6" />
+                                    <DockPanel Margin="0,0,0,6">
+                                        <ui:Button DockPanel.Dock="Right"
+                                                   Content="Wybierz windhawk-config.json..."
+                                                   Command="{Binding BrowseImportManifestCommand}"
+                                                   Margin="8,0,0,0" />
+                                        <TextBlock Text="{Binding SelectedImportManifestPath}"
+                                                   FontSize="11"
+                                                   Foreground="#D0D0D0"
+                                                   VerticalAlignment="Center"
+                                                   TextTrimming="CharacterEllipsis" />
+                                    </DockPanel>
+                                    <TextBlock Text="{Binding ImportPreviewSummary}"
+                                               FontSize="11"
+                                               Foreground="#60CDFF"
+                                               TextWrapping="Wrap"
+                                               Margin="0,0,0,8" />
+                                    <WrapPanel Margin="0,0,0,8">
+                                        <CheckBox Content="Globalne Settings"
+                                                  IsChecked="{Binding ImportIncludeGlobalSettings, Mode=TwoWay}"
+                                                  Foreground="#E0E0E0"
+                                                  Margin="0,0,14,4" />
+                                        <CheckBox Content="Engine\Settings"
+                                                  IsChecked="{Binding ImportIncludeEngineSettings, Mode=TwoWay}"
+                                                  Foreground="#E0E0E0"
+                                                  Margin="0,0,14,4" />
+                                        <CheckBox Content="Mody i ich Settings"
+                                                  IsChecked="{Binding ImportIncludeMods, Mode=TwoWay}"
+                                                  Foreground="#E0E0E0"
+                                                  Margin="0,0,14,4" />
+                                        <CheckBox Content="userprofile.json"
+                                                  IsChecked="{Binding ImportIncludeUserProfile, Mode=TwoWay}"
+                                                  Foreground="#E0E0E0"
+                                                  Margin="0,0,14,4" />
+                                        <CheckBox Content="Źródła .wh.cpp"
+                                                  IsChecked="{Binding ImportIncludeModSources, Mode=TwoWay}"
+                                                  Foreground="#E0E0E0"
+                                                  Margin="0,0,14,4" />
+                                    </WrapPanel>
+                                    <StackPanel Margin="0,0,0,8">
+                                        <CheckBox Content="Wyczyść istniejące klucze Settings moda przed importem (dokładna kopia)"
+                                                  IsChecked="{Binding ImportReplaceExistingSettings, Mode=TwoWay}"
+                                                  Foreground="#E0E0E0"
+                                                  Margin="0,0,0,4" />
+                                        <CheckBox Content="Nadpisz istniejący LibraryFileName (zwykle zostaw odznaczone na innym PC)"
+                                                  IsChecked="{Binding ImportOverwriteLibraryFileName, Mode=TwoWay}"
+                                                  Foreground="#E0E0E0" />
+                                    </StackPanel>
+                                    <ui:Button Content="Importuj paczkę"
+                                               Command="{Binding ImportBundleCommand}"
+                                               IsEnabled="{Binding HasImportPreview}"
+                                               HorizontalAlignment="Left" />
+                                </StackPanel>
+                            </Border>
+                        </StackPanel>
+                    </Border>
+                </TabItem>
+            </TabControl>
+
+            <!-- 3. Opcje restartu i status -->
+            <CheckBox Content="Automatycznie restartuj Windhawk po zapisie / imporcie"
+                      IsChecked="{Binding AutoRestartWindhawkAfterWrite, Mode=TwoWay}"
+                      Foreground="#E0E0E0"
+                      Margin="0,0,0,6" />
+            <TextBlock Text="{Binding StatusMessage}"
+                       FontSize="12"
+                       Foreground="#BBBBBB"
+                       TextWrapping="Wrap" />
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

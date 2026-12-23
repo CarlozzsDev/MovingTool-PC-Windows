@@ -1,0 +1,14 @@
+{
+  "version": 2,
+  "dgSpecHash": "SCUiyForoPw=",
+  "success": true,
+  "projectFilePath": "F:\\app\\ConfigStudio\\ConfigStudio.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\dawid\\.nuget\\packages\\communitytoolkit.mvvm\\8.4.2\\communitytoolkit.mvvm.8.4.2.nupkg.sha512",
+    "C:\\Users\\dawid\\.nuget\\packages\\microsoft.extensions.dependencyinjection\\11.0.1\\microsoft.extensions.dependencyinjection.11.0.1.nupkg.sha512",
+    "C:\\Users\\dawid\\.nuget\\packages\\microsoft.extensions.dependencyinjection.abstractions\\11.0.1\\microsoft.extensions.dependencyinjection.abstractions.11.0.1.nupkg.sha512",
+    "C:\\Users\\dawid\\.nuget\\packages\\wpf-ui\\4.3.0\\wpf-ui.4.3.0.nupkg.sha512",
+    "C:\\Users\\dawid\\.nuget\\packages\\wpf-ui.abstractions\\4.3.0\\wpf-ui.abstractions.4.3.0.nupkg.sha512"
+  ],
+  "logs": []
+}

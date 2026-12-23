@@ -1,0 +1,871 @@
+<UserControl x:Class="ConfigStudio.Modules.Notebook.NotebookView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="clr-namespace:ConfigStudio.Modules.Notebook"
+             Background="#070B14"
+             Foreground="#F1F5F9"
+             FontFamily="Segoe UI">
+
+    <UserControl.Resources>
+        <local:HexToBrushConverter x:Key="HexToBrush"/>
+        <local:BoolToVisibilityConverter x:Key="BoolToVis"/>
+        <local:StringNotEmptyToVisibilityConverter x:Key="StrToVis"/>
+        <local:BoolToPinColorConverter x:Key="PinColor"/>
+
+        <Style x:Key="DarkButton" TargetType="Button">
+            <Setter Property="Background" Value="#17223B"/>
+            <Setter Property="Foreground" Value="#F1F5F9"/>
+            <Setter Property="BorderBrush" Value="#23304A"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Padding" Value="9,5"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Bd"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="6"
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="#23304A"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="Bd" Property="Opacity" Value="0.82"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="Bd" Property="Opacity" Value="0.4"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="GreenButton" TargetType="Button" BasedOn="{StaticResource DarkButton}">
+            <Setter Property="Background" Value="#10B981"/>
+            <Setter Property="BorderBrush" Value="#10B981"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Bd" Background="{TemplateBinding Background}" CornerRadius="6" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="#059669"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="BlueButton" TargetType="Button" BasedOn="{StaticResource DarkButton}">
+            <Setter Property="Background" Value="#3B82F6"/>
+            <Setter Property="BorderBrush" Value="#3B82F6"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Bd" Background="{TemplateBinding Background}" CornerRadius="6" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="#2563EB"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="DangerButton" TargetType="Button" BasedOn="{StaticResource DarkButton}">
+            <Setter Property="Background" Value="#451A1A"/>
+            <Setter Property="Foreground" Value="#FCA5A5"/>
+            <Setter Property="BorderBrush" Value="#7F1D1D"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Bd"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="6"
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="#7F1D1D"/>
+                                <Setter Property="Foreground" Value="#FFFFFF"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="ToolBtn" TargetType="Button">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="#E2E8F0"/>
+            <Setter Property="BorderBrush" Value="Transparent"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="MinWidth" Value="28"/>
+            <Setter Property="Height" Value="28"/>
+            <Setter Property="Padding" Value="6,2"/>
+            <Setter Property="Margin" Value="1,0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Bd"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="5"
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="#1E293B"/>
+                                <Setter TargetName="Bd" Property="BorderBrush" Value="#334155"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="#2563EB"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="ToolToggle" TargetType="ToggleButton">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="#E2E8F0"/>
+            <Setter Property="BorderBrush" Value="Transparent"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="MinWidth" Value="28"/>
+            <Setter Property="Height" Value="28"/>
+            <Setter Property="Padding" Value="6,2"/>
+            <Setter Property="Margin" Value="1,0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ToggleButton">
+                        <Border x:Name="Bd"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="5"
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="#1E293B"/>
+                                <Setter TargetName="Bd" Property="BorderBrush" Value="#334155"/>
+                            </Trigger>
+                            <Trigger Property="IsChecked" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="#1D4ED8"/>
+                                <Setter TargetName="Bd" Property="BorderBrush" Value="#60A5FA"/>
+                                <Setter Property="Foreground" Value="#FFFFFF"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="DarkTextBox" TargetType="TextBox">
+            <Setter Property="Background" Value="#0C1425"/>
+            <Setter Property="Foreground" Value="#F1F5F9"/>
+            <Setter Property="CaretBrush" Value="#F1F5F9"/>
+            <Setter Property="BorderBrush" Value="#23304A"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Padding" Value="8,5"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="TextBox">
+                        <Border x:Name="Bd"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="6">
+                            <ScrollViewer x:Name="PART_ContentHost" Margin="{TemplateBinding Padding}"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsKeyboardFocused" Value="True">
+                                <Setter TargetName="Bd" Property="BorderBrush" Value="#3B82F6"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="DarkComboBox" TargetType="ComboBox">
+            <Setter Property="Background" Value="#0C1425"/>
+            <Setter Property="Foreground" Value="#F1F5F9"/>
+            <Setter Property="BorderBrush" Value="#23304A"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Height" Value="28"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="ItemContainerStyle">
+                <Setter.Value>
+                    <Style TargetType="ComboBoxItem">
+                        <Setter Property="Background" Value="#0F172A"/>
+                        <Setter Property="Foreground" Value="#F1F5F9"/>
+                        <Setter Property="Padding" Value="8,5"/>
+                        <Setter Property="Template">
+                            <Setter.Value>
+                                <ControlTemplate TargetType="ComboBoxItem">
+                                    <Border x:Name="ItemBd" Background="{TemplateBinding Background}" Padding="{TemplateBinding Padding}">
+                                        <ContentPresenter/>
+                                    </Border>
+                                    <ControlTemplate.Triggers>
+                                        <Trigger Property="IsHighlighted" Value="True">
+                                            <Setter TargetName="ItemBd" Property="Background" Value="#17223B"/>
+                                        </Trigger>
+                                        <Trigger Property="IsSelected" Value="True">
+                                            <Setter TargetName="ItemBd" Property="Background" Value="#2563EB"/>
+                                        </Trigger>
+                                    </ControlTemplate.Triggers>
+                                </ControlTemplate>
+                            </Setter.Value>
+                        </Setter>
+                    </Style>
+                </Setter.Value>
+            </Setter>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ComboBox">
+                        <Grid>
+                            <ToggleButton Focusable="False"
+                                          ClickMode="Press"
+                                          IsChecked="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}">
+                                <ToggleButton.Template>
+                                    <ControlTemplate TargetType="ToggleButton">
+                                        <Border Background="#0C1425"
+                                                BorderBrush="#23304A"
+                                                BorderThickness="1"
+                                                CornerRadius="5"
+                                                Padding="7,2">
+                                            <DockPanel>
+                                                <TextBlock DockPanel.Dock="Right" Text="▾" Foreground="#94A3B8" Margin="4,0,0,0" VerticalAlignment="Center" FontSize="10"/>
+                                                <ContentPresenter/>
+                                            </DockPanel>
+                                        </Border>
+                                    </ControlTemplate>
+                                </ToggleButton.Template>
+                            </ToggleButton>
+                            <ContentPresenter IsHitTestVisible="False"
+                                              Margin="8,2,20,2"
+                                              VerticalAlignment="Center"
+                                              Content="{TemplateBinding SelectionBoxItem}"
+                                              ContentTemplate="{TemplateBinding SelectionBoxItemTemplate}"
+                                              ContentStringFormat="{TemplateBinding SelectionBoxItemStringFormat}"/>
+                            <Popup IsOpen="{TemplateBinding IsDropDownOpen}"
+                                   Placement="Bottom"
+                                   AllowsTransparency="True"
+                                   Focusable="False"
+                                   PopupAnimation="Slide">
+                                <Border Background="#0F172A"
+                                        BorderBrush="#23304A"
+                                        BorderThickness="1"
+                                        CornerRadius="6"
+                                        Margin="0,2,0,0"
+                                        MinWidth="{Binding ActualWidth, RelativeSource={RelativeSource TemplatedParent}}">
+                                    <ScrollViewer MaxHeight="260">
+                                        <ItemsPresenter/>
+                                    </ScrollViewer>
+                                </Border>
+                            </Popup>
+                        </Grid>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="NoteListItemStyle" TargetType="ListBoxItem">
+            <Setter Property="Margin" Value="0,0,0,6"/>
+            <Setter Property="Padding" Value="0"/>
+            <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ListBoxItem">
+                        <Border x:Name="CardBd"
+                                Background="#131D31"
+                                BorderBrush="#23304A"
+                                BorderThickness="1"
+                                CornerRadius="8"
+                                Padding="0">
+                            <ContentPresenter/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="CardBd" Property="Background" Value="#17223B"/>
+                                <Setter TargetName="CardBd" Property="BorderBrush" Value="#334155"/>
+                            </Trigger>
+                            <Trigger Property="IsSelected" Value="True">
+                                <Setter TargetName="CardBd" Property="Background" Value="#172544"/>
+                                <Setter TargetName="CardBd" Property="BorderBrush" Value="#3B82F6"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </UserControl.Resources>
+
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <Grid Grid.Row="0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- LEWY PANEL: Lista notatek -->
+            <Border Grid.Column="0"
+                    Width="236"
+                    Background="#0F172A"
+                    BorderBrush="#23304A"
+                    BorderThickness="1"
+                    CornerRadius="10"
+                    Padding="10"
+                    Margin="0,0,10,0"
+                    Visibility="{Binding IsSidebarVisible, Converter={StaticResource BoolToVis}}">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <Grid Grid.Row="0" Margin="0,0,0,8">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <Button Grid.Column="0"
+                                Style="{StaticResource BlueButton}"
+                                Content="+ Notatka"
+                                Command="{Binding NewNoteCommand}"
+                                ToolTip="Utwórz pustą notatkę z formatowaniem"
+                                Margin="0,0,4,0"/>
+                        <Button Grid.Column="1"
+                                Style="{StaticResource GreenButton}"
+                                Content="+ Lista"
+                                Command="{Binding NewChecklistCommand}"
+                                ToolTip="Utwórz nową notatkę z checklistą"
+                                Margin="4,0,0,0"/>
+                    </Grid>
+
+                    <TextBox Grid.Row="1"
+                             Style="{StaticResource DarkTextBox}"
+                             Text="{Binding SearchQuery, UpdateSourceTrigger=PropertyChanged}"
+                             ToolTip="Szukaj po tytule lub treści..."
+                             Margin="0,0,0,8"/>
+
+                    <ComboBox Grid.Row="2"
+                              Style="{StaticResource DarkComboBox}"
+                              ItemsSource="{Binding FilterOptions}"
+                              SelectedItem="{Binding SelectedFilter}"
+                              Margin="0,0,0,8"/>
+
+                    <ListBox Grid.Row="3"
+                             ItemsSource="{Binding FilteredNotes}"
+                             SelectedItem="{Binding SelectedNote}"
+                             ItemContainerStyle="{StaticResource NoteListItemStyle}"
+                             Background="Transparent"
+                             BorderThickness="0"
+                             ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                        <ListBox.ItemTemplate>
+                            <DataTemplate>
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="4"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+
+                                    <Border Grid.Column="0"
+                                            Background="{Binding Color, Converter={StaticResource HexToBrush}}"
+                                            CornerRadius="7,0,0,7"/>
+
+                                    <StackPanel Grid.Column="1" Margin="9,7,8,7">
+                                        <DockPanel Margin="0,0,0,2">
+                                            <Button DockPanel.Dock="Right"
+                                                    Style="{StaticResource ToolBtn}"
+                                                    Content="🗑"
+                                                    MinWidth="22" Height="22" Padding="2,0" FontSize="11"
+                                                    Foreground="#FCA5A5"
+                                                    ToolTip="Usuń notatkę"
+                                                    Command="{Binding DataContext.DeleteNoteCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                                    CommandParameter="{Binding}"/>
+                                            <Button DockPanel.Dock="Right"
+                                                    Style="{StaticResource ToolBtn}"
+                                                    Content="★"
+                                                    MinWidth="22" Height="22" Padding="2,0" FontSize="11"
+                                                    Foreground="{Binding Pinned, Converter={StaticResource PinColor}}"
+                                                    ToolTip="Przypnij / odepnij notatkę"
+                                                    Command="{Binding DataContext.TogglePinCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                                    CommandParameter="{Binding}"/>
+                                            <TextBlock Text="{Binding Title}"
+                                                       Foreground="#F1F5F9"
+                                                       FontSize="12.5"
+                                                       FontWeight="SemiBold"
+                                                       TextTrimming="CharacterEllipsis"
+                                                       VerticalAlignment="Center"/>
+                                        </DockPanel>
+
+                                        <TextBlock Text="{Binding Preview}"
+                                                   Foreground="#94A3B8"
+                                                   FontSize="11"
+                                                   TextTrimming="CharacterEllipsis"
+                                                   Visibility="{Binding Preview, Converter={StaticResource StrToVis}}"
+                                                   Margin="0,0,0,4"/>
+
+                                        <DockPanel>
+                                            <Border DockPanel.Dock="Left"
+                                                    CornerRadius="4"
+                                                    Padding="5,1"
+                                                    Background="#0C1425"
+                                                    BorderBrush="#0F766E"
+                                                    BorderThickness="1"
+                                                    Visibility="{Binding HasTasks, Converter={StaticResource BoolToVis}}">
+                                                <TextBlock Text="{Binding TaskBadgeText, StringFormat=☑ {0}}"
+                                                           Foreground="#6EE7B7"
+                                                           FontSize="10"
+                                                           FontWeight="SemiBold"/>
+                                            </Border>
+                                            <TextBlock DockPanel.Dock="Right"
+                                                       Text="{Binding UpdatedText}"
+                                                       Foreground="#64748B"
+                                                       FontSize="10"
+                                                       HorizontalAlignment="Right"
+                                                       VerticalAlignment="Center"/>
+                                        </DockPanel>
+                                    </StackPanel>
+                                </Grid>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                </Grid>
+            </Border>
+
+            <!-- PRAWY PANEL: Edytor notatki -->
+            <Border Grid.Column="1"
+                    Background="#0F172A"
+                    BorderBrush="#23304A"
+                    BorderThickness="1"
+                    CornerRadius="10"
+                    Padding="10">
+                <Grid>
+                    <!-- Gdy brak wybranej notatki -->
+                    <StackPanel VerticalAlignment="Center"
+                                HorizontalAlignment="Center"
+                                Visibility="{Binding HasSelectedNote, Converter={StaticResource BoolToVis}, ConverterParameter=Invert}">
+                        <TextBlock Text="Brak otwartej notatki"
+                                   Foreground="#94A3B8"
+                                   FontSize="16"
+                                   FontWeight="SemiBold"
+                                   HorizontalAlignment="Center"
+                                   Margin="0,0,0,12"/>
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                            <Button Style="{StaticResource BlueButton}" Content="+ Nowa notatka" Command="{Binding NewNoteCommand}" Margin="0,0,8,0"/>
+                            <Button Style="{StaticResource GreenButton}" Content="+ Nowa checklista" Command="{Binding NewChecklistCommand}"/>
+                        </StackPanel>
+                    </StackPanel>
+
+                    <!-- Gdy notatka jest wybrana -->
+                    <Grid Visibility="{Binding HasSelectedNote, Converter={StaticResource BoolToVis}}">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+
+                        <!-- Nagłówek notatki: toggle listy, tytuł, kolor, akcje pliku -->
+                        <DockPanel Grid.Row="0" Margin="0,0,0,8">
+                            <Button DockPanel.Dock="Left"
+                                    Style="{StaticResource DarkButton}"
+                                    Content="☰"
+                                    ToolTip="Pokaż / ukryj listę notatek"
+                                    Command="{Binding ToggleSidebarCommand}"
+                                    Margin="0,0,8,0"
+                                    Padding="9,5"/>
+
+                            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Margin="8,0,0,0">
+                                <ItemsControl ItemsSource="{Binding NoteColorPresets}" VerticalAlignment="Center" Margin="0,0,6,0">
+                                    <ItemsControl.ItemsPanel>
+                                        <ItemsPanelTemplate>
+                                            <StackPanel Orientation="Horizontal"/>
+                                        </ItemsPanelTemplate>
+                                    </ItemsControl.ItemsPanel>
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate>
+                                            <Button Width="15" Height="15" Margin="2,0"
+                                                    Cursor="Hand"
+                                                    ToolTip="{Binding Name}"
+                                                    Command="{Binding DataContext.SetNoteColorCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                                    CommandParameter="{Binding Hex}">
+                                                <Button.Template>
+                                                    <ControlTemplate TargetType="Button">
+                                                        <Border Background="{Binding Hex, Converter={StaticResource HexToBrush}}"
+                                                                CornerRadius="8"
+                                                                BorderBrush="#FFFFFF"
+                                                                BorderThickness="0.5"/>
+                                                    </ControlTemplate>
+                                                </Button.Template>
+                                            </Button>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+
+                                <Button Style="{StaticResource DarkButton}"
+                                        Content="Import"
+                                        ToolTip="Importuj plik .txt (z [ ]/[x]) lub .rtf jako nową notatkę"
+                                        Click="ImportButton_Click"
+                                        Margin="0,0,4,0"/>
+                                <Button Style="{StaticResource DarkButton}"
+                                        Content="Eksport"
+                                        ToolTip="Eksportuj notatkę do .rtf, .html lub .txt"
+                                        Click="ExportButton_Click"
+                                        Margin="0,0,4,0"/>
+                                <Button Style="{StaticResource DarkButton}"
+                                        Content="Kopia"
+                                        ToolTip="Zduplikuj notatkę"
+                                        Command="{Binding DuplicateNoteCommand}"
+                                        Margin="0,0,4,0"/>
+                                <Button Style="{StaticResource GreenButton}"
+                                        Content="Zapisz"
+                                        ToolTip="Zapisz natychmiast (Ctrl+S)"
+                                        Command="{Binding ForceSaveCommand}"/>
+                            </StackPanel>
+
+                            <TextBox x:Name="TitleTextBox"
+                                     Style="{StaticResource DarkTextBox}"
+                                     Text="{Binding ActiveTitle, UpdateSourceTrigger=PropertyChanged}"
+                                     FontSize="15"
+                                     FontWeight="Bold"
+                                     Padding="10,5"/>
+                        </DockPanel>
+
+                        <!-- Pasek formatowania (Word-like WrapPanel) -->
+                        <Border Grid.Row="1"
+                                Background="#131D31"
+                                BorderBrush="#23304A"
+                                BorderThickness="1"
+                                CornerRadius="8"
+                                Padding="6,5"
+                                Margin="0,0,0,8">
+                            <WrapPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                <!-- Cofnij / Ponów -->
+                                <Button Style="{StaticResource ToolBtn}" Content="↶" ToolTip="Cofnij (Ctrl+Z)" Click="UndoButton_Click"/>
+                                <Button Style="{StaticResource ToolBtn}" Content="↷" ToolTip="Ponów (Ctrl+Y)" Click="RedoButton_Click"/>
+
+                                <Rectangle Width="1" Height="18" Fill="#23304A" Margin="5,0"/>
+
+                                <!-- Styl akapitu (Normalny / H1 / H2 / H3) -->
+                                <ComboBox x:Name="HeadingCombo"
+                                          Style="{StaticResource DarkComboBox}"
+                                          Width="104"
+                                          Margin="2,1"
+                                          SelectionChanged="HeadingCombo_SelectionChanged"
+                                          ToolTip="Styl akapitu"/>
+
+                                <!-- Czcionka -->
+                                <ComboBox x:Name="FontFamilyCombo"
+                                          Style="{StaticResource DarkComboBox}"
+                                          Width="118"
+                                          Margin="2,1"
+                                          SelectionChanged="FontFamilyCombo_SelectionChanged"
+                                          ToolTip="Czcionka"/>
+
+                                <!-- Rozmiar czcionki -->
+                                <ComboBox x:Name="FontSizeCombo"
+                                          Style="{StaticResource DarkComboBox}"
+                                          Width="56"
+                                          Margin="2,1"
+                                          SelectionChanged="FontSizeCombo_SelectionChanged"
+                                          ToolTip="Rozmiar czcionki"/>
+
+                                <Button Style="{StaticResource ToolBtn}" Content="A+" ToolTip="Powiększ tekst" Click="GrowFontButton_Click"/>
+                                <Button Style="{StaticResource ToolBtn}" Content="A−" ToolTip="Pomniejsz tekst" Click="ShrinkFontButton_Click"/>
+
+                                <Rectangle Width="1" Height="18" Fill="#23304A" Margin="5,0"/>
+
+                                <!-- B / I / U / S -->
+                                <ToggleButton x:Name="BoldToggle" Style="{StaticResource ToolToggle}" ToolTip="Pogrubienie (Ctrl+B)" Click="BoldToggle_Click">
+                                    <TextBlock Text="B" FontWeight="Bold"/>
+                                </ToggleButton>
+                                <ToggleButton x:Name="ItalicToggle" Style="{StaticResource ToolToggle}" ToolTip="Kursywa (Ctrl+I)" Click="ItalicToggle_Click">
+                                    <TextBlock Text="I" FontStyle="Italic" FontFamily="Georgia"/>
+                                </ToggleButton>
+                                <ToggleButton x:Name="UnderlineToggle" Style="{StaticResource ToolToggle}" ToolTip="Podkreślenie (Ctrl+U)" Click="UnderlineToggle_Click">
+                                    <TextBlock Text="U" TextDecorations="Underline"/>
+                                </ToggleButton>
+                                <ToggleButton x:Name="StrikeToggle" Style="{StaticResource ToolToggle}" ToolTip="Przekreślenie (Ctrl+Shift+X)" Click="StrikeToggle_Click">
+                                    <TextBlock Text="S" TextDecorations="Strikethrough"/>
+                                </ToggleButton>
+
+                                <!-- Kolor tekstu -->
+                                <ToggleButton x:Name="TextColorBtn" Style="{StaticResource ToolToggle}" ToolTip="Kolor tekstu">
+                                    <StackPanel>
+                                        <TextBlock Text="A" FontWeight="Bold" FontSize="12" HorizontalAlignment="Center" Margin="0,-2,0,0"/>
+                                        <Border x:Name="TextColorBar" Height="3" Width="14" Background="#F1F5F9" Margin="0,-2,0,0"/>
+                                    </StackPanel>
+                                </ToggleButton>
+                                <Popup IsOpen="{Binding IsChecked, ElementName=TextColorBtn, Mode=TwoWay}"
+                                       PlacementTarget="{Binding ElementName=TextColorBtn}"
+                                       Placement="Bottom"
+                                       StaysOpen="False"
+                                       AllowsTransparency="True">
+                                    <Border Background="#0F172A" BorderBrush="#23304A" BorderThickness="1" CornerRadius="8" Padding="8">
+                                        <StackPanel>
+                                            <TextBlock Text="Kolor tekstu" FontSize="11" Foreground="#94A3B8" Margin="0,0,0,6"/>
+                                            <ItemsControl x:Name="TextColorPalette">
+                                                <ItemsControl.ItemsPanel>
+                                                    <ItemsPanelTemplate>
+                                                        <UniformGrid Columns="6"/>
+                                                    </ItemsPanelTemplate>
+                                                </ItemsControl.ItemsPanel>
+                                                <ItemsControl.ItemTemplate>
+                                                    <DataTemplate>
+                                                        <Button Width="22" Height="22" Margin="2" Cursor="Hand"
+                                                                ToolTip="{Binding Name}" Tag="{Binding Hex}"
+                                                                Click="TextColorSwatch_Click">
+                                                            <Button.Template>
+                                                                <ControlTemplate TargetType="Button">
+                                                                    <Border Background="{Binding Hex, Converter={StaticResource HexToBrush}}"
+                                                                            BorderBrush="#475569" BorderThickness="1" CornerRadius="4"/>
+                                                                </ControlTemplate>
+                                                            </Button.Template>
+                                                        </Button>
+                                                    </DataTemplate>
+                                                </ItemsControl.ItemTemplate>
+                                            </ItemsControl>
+                                        </StackPanel>
+                                    </Border>
+                                </Popup>
+
+                                <!-- Zakreślacz (tło tekstu) -->
+                                <ToggleButton x:Name="HighlightBtn" Style="{StaticResource ToolToggle}" ToolTip="Kolor wyróżnienia (zakreślacz)">
+                                    <StackPanel>
+                                        <TextBlock Text="ab" FontWeight="SemiBold" FontSize="11" HorizontalAlignment="Center" Margin="0,-2,0,0"/>
+                                        <Border x:Name="HighlightColorBar" Height="3" Width="14" Background="#854D0E" Margin="0,-1,0,0"/>
+                                    </StackPanel>
+                                </ToggleButton>
+                                <Popup IsOpen="{Binding IsChecked, ElementName=HighlightBtn, Mode=TwoWay}"
+                                       PlacementTarget="{Binding ElementName=HighlightBtn}"
+                                       Placement="Bottom"
+                                       StaysOpen="False"
+                                       AllowsTransparency="True">
+                                    <Border Background="#0F172A" BorderBrush="#23304A" BorderThickness="1" CornerRadius="8" Padding="8">
+                                        <StackPanel>
+                                            <TextBlock Text="Zakreślacz" FontSize="11" Foreground="#94A3B8" Margin="0,0,0,6"/>
+                                            <ItemsControl x:Name="HighlightPalette">
+                                                <ItemsControl.ItemsPanel>
+                                                    <ItemsPanelTemplate>
+                                                        <UniformGrid Columns="4"/>
+                                                    </ItemsPanelTemplate>
+                                                </ItemsControl.ItemsPanel>
+                                                <ItemsControl.ItemTemplate>
+                                                    <DataTemplate>
+                                                        <Button Width="26" Height="22" Margin="2" Cursor="Hand"
+                                                                ToolTip="{Binding Name}" Tag="{Binding Hex}"
+                                                                Click="HighlightSwatch_Click">
+                                                            <Button.Template>
+                                                                <ControlTemplate TargetType="Button">
+                                                                    <Border Background="{Binding Hex, Converter={StaticResource HexToBrush}, ConverterParameter=#0C1425}"
+                                                                            BorderBrush="#475569" BorderThickness="1" CornerRadius="4">
+                                                                        <TextBlock Text="ab" FontSize="10" Foreground="#F1F5F9"
+                                                                                   HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                                                    </Border>
+                                                                </ControlTemplate>
+                                                            </Button.Template>
+                                                        </Button>
+                                                    </DataTemplate>
+                                                </ItemsControl.ItemTemplate>
+                                            </ItemsControl>
+                                        </StackPanel>
+                                    </Border>
+                                </Popup>
+
+                                <Button Style="{StaticResource ToolBtn}" Content="Tx" ToolTip="Wyczyść formatowanie zaznaczenia" Click="ClearFormatting_Click"/>
+
+                                <Rectangle Width="1" Height="18" Fill="#23304A" Margin="5,0"/>
+
+                                <!-- Wyrównanie -->
+                                <ToggleButton x:Name="AlignLeftToggle" Style="{StaticResource ToolToggle}" Content="⟸" ToolTip="Wyrównaj do lewej" Click="AlignLeft_Click"/>
+                                <ToggleButton x:Name="AlignCenterToggle" Style="{StaticResource ToolToggle}" Content="≡" ToolTip="Wyśrodkuj" Click="AlignCenter_Click"/>
+                                <ToggleButton x:Name="AlignRightToggle" Style="{StaticResource ToolToggle}" Content="⟹" ToolTip="Wyrównaj do prawej" Click="AlignRight_Click"/>
+                                <ToggleButton x:Name="AlignJustifyToggle" Style="{StaticResource ToolToggle}" Content="≣" ToolTip="Wyjustuj" Click="AlignJustify_Click"/>
+
+                                <Rectangle Width="1" Height="18" Fill="#23304A" Margin="5,0"/>
+
+                                <!-- Listy -->
+                                <ToggleButton x:Name="BulletToggle" Style="{StaticResource ToolToggle}" Content="• Lista" ToolTip="Lista punktowana" Click="BulletList_Click"/>
+                                <ToggleButton x:Name="NumberToggle" Style="{StaticResource ToolToggle}" Content="1. Lista" ToolTip="Lista numerowana" Click="NumberList_Click"/>
+
+                                <!-- Checklista -->
+                                <Button Style="{StaticResource ToolBtn}"
+                                        Content="☑ Checklista"
+                                        Foreground="#6EE7B7"
+                                        FontWeight="SemiBold"
+                                        ToolTip="Wstaw lub usuń pole checklisty w bieżącej linii (Ctrl+Shift+L)"
+                                        Click="ToggleChecklist_Click"/>
+                                <Button Style="{StaticResource ToolBtn}"
+                                        Content="Odznacz"
+                                        ToolTip="Odznacz wszystkie zadania w tej notatce"
+                                        Click="UncheckAll_Click"/>
+                                <Button Style="{StaticResource ToolBtn}"
+                                        Content="Usuń ✓"
+                                        Foreground="#FCA5A5"
+                                        ToolTip="Usuń wszystkie ukończone punkty checklisty"
+                                        Click="RemoveDoneTasks_Click"/>
+
+                                <Rectangle Width="1" Height="18" Fill="#23304A" Margin="5,0"/>
+
+                                <!-- Dodatki -->
+                                <Button Style="{StaticResource ToolBtn}" Content="📅" ToolTip="Wstaw bieżącą datę i godzinę" Click="InsertDate_Click"/>
+                                <Button Style="{StaticResource ToolBtn}" Content="―" ToolTip="Wstaw linię rozdzielającą" Click="InsertDivider_Click"/>
+                            </WrapPanel>
+                        </Border>
+
+                        <!-- Edytor FlowDocument -->
+                        <Border Grid.Row="2"
+                                Background="#0C1425"
+                                BorderBrush="#23304A"
+                                BorderThickness="1"
+                                CornerRadius="8">
+                            <RichTextBox x:Name="Editor"
+                                         Background="Transparent"
+                                         Foreground="#F1F5F9"
+                                         CaretBrush="#F1F5F9"
+                                         SelectionBrush="#2563EB"
+                                         BorderThickness="0"
+                                         IsDocumentEnabled="True"
+                                         AcceptsTab="True"
+                                         VerticalScrollBarVisibility="Auto"
+                                         HorizontalScrollBarVisibility="Disabled"
+                                         FontFamily="Segoe UI"
+                                         FontSize="14"
+                                         TextChanged="Editor_TextChanged"
+                                         SelectionChanged="Editor_SelectionChanged"
+                                         PreviewKeyDown="Editor_PreviewKeyDown">
+                                <RichTextBox.Resources>
+                                    <!-- Czysty styl dla akapitów i list wewnątrz edytora -->
+                                    <Style TargetType="Paragraph">
+                                        <Setter Property="Margin" Value="0,0,0,5"/>
+                                    </Style>
+                                    <Style TargetType="List">
+                                        <Setter Property="Margin" Value="0,2,0,6"/>
+                                        <Setter Property="Padding" Value="22,0,0,0"/>
+                                    </Style>
+
+                                    <!-- Niezależny, ciemny styl CheckBox dla punktów checklisty -->
+                                    <Style TargetType="CheckBox">
+                                        <Setter Property="OverridesDefaultStyle" Value="True"/>
+                                        <Setter Property="SnapsToDevicePixels" Value="True"/>
+                                        <Setter Property="Cursor" Value="Hand"/>
+                                        <Setter Property="Template">
+                                            <Setter.Value>
+                                                <ControlTemplate TargetType="CheckBox">
+                                                    <Border x:Name="Box"
+                                                            Width="16"
+                                                            Height="16"
+                                                            CornerRadius="4"
+                                                            Background="#131D31"
+                                                            BorderBrush="#64748B"
+                                                            BorderThickness="1.5">
+                                                        <Path x:Name="CheckMark"
+                                                              Data="M 0,4.5 L 3.2,7.8 L 9.5,1"
+                                                              Stretch="Uniform"
+                                                              Width="10"
+                                                              Height="10"
+                                                              HorizontalAlignment="Center"
+                                                              VerticalAlignment="Center"
+                                                              Stroke="#FFFFFF"
+                                                              StrokeThickness="2"
+                                                              StrokeStartLineCap="Round"
+                                                              StrokeEndLineCap="Round"
+                                                              StrokeLineJoin="Round"
+                                                              Visibility="Collapsed"/>
+                                                    </Border>
+                                                    <ControlTemplate.Triggers>
+                                                        <Trigger Property="IsMouseOver" Value="True">
+                                                            <Setter TargetName="Box" Property="BorderBrush" Value="#60A5FA"/>
+                                                        </Trigger>
+                                                        <Trigger Property="IsChecked" Value="True">
+                                                            <Setter TargetName="Box" Property="Background" Value="#10B981"/>
+                                                            <Setter TargetName="Box" Property="BorderBrush" Value="#10B981"/>
+                                                            <Setter TargetName="CheckMark" Property="Visibility" Value="Visible"/>
+                                                        </Trigger>
+                                                    </ControlTemplate.Triggers>
+                                                </ControlTemplate>
+                                            </Setter.Value>
+                                        </Setter>
+                                    </Style>
+                                </RichTextBox.Resources>
+                            </RichTextBox>
+                        </Border>
+                    </Grid>
+                </Grid>
+            </Border>
+        </Grid>
+
+        <!-- Stopka statusu -->
+        <DockPanel Grid.Row="1" Margin="2,8,2,0">
+            <StackPanel DockPanel.Dock="Left" Orientation="Horizontal" VerticalAlignment="Center">
+                <Border Background="#131D31"
+                        BorderBrush="{Binding ToastColor, Converter={StaticResource HexToBrush}}"
+                        BorderThickness="1"
+                        CornerRadius="6"
+                        Padding="10,4"
+                        Margin="0,0,10,0"
+                        Visibility="{Binding IsToastVisible, Converter={StaticResource BoolToVis}}">
+                    <TextBlock Text="{Binding ToastMessage}"
+                               Foreground="{Binding ToastColor, Converter={StaticResource HexToBrush}}"
+                               FontSize="11.5"
+                               FontWeight="SemiBold"/>
+                </Border>
+
+                <TextBlock Text="{Binding WordCount, StringFormat=Słów: {0}}" Foreground="#94A3B8" FontSize="11.5" Margin="0,0,12,0" VerticalAlignment="Center"/>
+                <TextBlock Text="{Binding CharCount, StringFormat=Znaków: {0}}" Foreground="#94A3B8" FontSize="11.5" Margin="0,0,12,0" VerticalAlignment="Center"/>
+                <TextBlock Text="{Binding TaskSummaryText}"
+                           Foreground="#6EE7B7"
+                           FontSize="11.5"
+                           FontWeight="SemiBold"
+                           Visibility="{Binding HasActiveTasks, Converter={StaticResource BoolToVis}}"
+                           VerticalAlignment="Center"/>
+            </StackPanel>
+
+            <TextBlock DockPanel.Dock="Right"
+                       Text="{Binding NotesDirectory, StringFormat=Dane: {0}}"
+                       Foreground="#64748B"
+                       FontSize="11"
+                       HorizontalAlignment="Right"
+                       VerticalAlignment="Center"
+                       TextTrimming="CharacterEllipsis"/>
+        </DockPanel>
+    </Grid>
+</UserControl>
